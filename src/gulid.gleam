@@ -92,7 +92,8 @@ pub fn new_monotonic(prev_ulid: Ulid) -> Ulid {
 /// Returns a non-monotonic ULID value as a string. Note, this is a shortcut, 
 /// not very good for performance.
 pub fn new_as_string() -> String {
-  new() |> to_string_function()
+  new() |> to_string_function()()
+  // As of Gleam 1.18.0
 }
 
 /// Builds a `Ulid` value from given `BitArray`. Returns `Ok` with `Ulid` value
